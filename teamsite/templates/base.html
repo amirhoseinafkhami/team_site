@@ -1,0 +1,37 @@
+{% load static ui %}<!doctype html>
+<html lang="{{ LANG }}" dir="{{ DIR }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% loc SITE "team_name" %}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&family=Noto+Naskh+Arabic:wght@500;700&family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <script>
+    /* قبل از رندر، تم ذخیره‌شده را اعمال می‌کند تا چشمک نزند */
+    (function(){try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+  <noscript><style>#loader{display:none}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <div id="loader" aria-hidden="true"><span class="h">{% loc SITE "team_name" %}</span></div>
+  <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand h" href="{% url 'home' %}">{% loc SITE "team_name" %}</a>
+    <nav class="tools">
+      <a class="btn small" href="{% url 'set_lang' 'en' %}" {% if LANG == 'en' %}hidden{% endif %}>EN</a>
+      <a class="btn small" href="{% url 'set_lang' 'fa' %}" {% if LANG == 'fa' %}hidden{% endif %}>FA</a>
+      <button class="btn small" id="theme-toggle" type="button" aria-label="{% t 'toggle_theme' %}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

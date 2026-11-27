@@ -1,0 +1,174 @@
+/* ===== توکن‌های طراحی: رنگ ایندیگو، حالت روشن/تیره ===== */
+:root{
+  --bg:#FAFAF8; --surface:#fff; --ink:#14141f; --muted:#5b5b73; --line:#E5E7EB;
+  --accent:#4F46E5; --on-accent:#fff; --soft:#E0E7FF; --soft2:#EEF0FF;
+  --radius:24px; --ease:cubic-bezier(.2,.8,.2,1);
+  --body:"Vazirmatn","Inter",system-ui,sans-serif; --head:"Noto Naskh Arabic","Fraunces",Georgia,serif;
+}
+[data-theme="dark"]{
+  --bg:#0F0F1A; --surface:#171726; --ink:#F1F1F7; --muted:#A3A3BD; --line:#2A2A40;
+  --accent:#818CF8; --on-accent:#0F0F1A; --soft:#22224a; --soft2:#1a1a36;
+}
+html[lang="en"]{ --body:"Inter","Vazirmatn",system-ui,sans-serif; --head:"Fraunces","Noto Naskh Arabic",Georgia,serif; }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.8;
+  transition:background .3s,color .3s;padding-bottom:env(safe-area-inset-bottom)}
+.h,h1,h2,h3{font-family:var(--head);line-height:1.3;margin:0 0 .5em}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+.muted{color:var(--muted)} .small-text{font-size:.875rem}
+.container{width:min(1200px,100% - 2*clamp(16px,4vw,48px));margin-inline:auto}
+.sec{margin-block:72px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  transition:transform .3s var(--ease),box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(79,70,229,.14)}
+.card.soft{background:var(--soft2);border-color:transparent}
+.arr{display:inline-block}
+[dir="ltr"] .arr{transform:scaleX(-1)} /* فلش‌ها برای RTL نوشته شده‌اند و در LTR برعکس می‌شوند */
+
+/* ===== دکمه‌ها ===== */
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:8px 20px;border-radius:999px;
+  border:1px solid var(--ink);background:none;color:var(--ink);font:600 .9rem var(--body);cursor:pointer;
+  text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08);background:var(--accent);color:var(--on-accent)}
+.btn.small{min-width:44px;padding:6px 14px;justify-content:center}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ===== هدر ===== */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  height:72px;padding:env(safe-area-inset-top) clamp(16px,4vw,48px) 0;
+  background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+.brand{font-size:1.6rem;font-weight:700;color:var(--accent);text-decoration:none;margin:0}
+.tools{display:flex;gap:8px}
+
+/* ===== لودر و کارسر ===== */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;
+  font-size:2rem;color:var(--accent);transition:opacity .6s,visibility .6s}
+#loader span{animation:pulse 1.2s ease-in-out infinite}
+#loader.hide{opacity:0;visibility:hidden}
+@keyframes pulse{50%{opacity:.35;transform:scale(.97)}}
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;display:none;border-radius:50%}
+.cursor-dot{width:8px;height:8px;background:var(--accent);margin:-4px 0 0 -4px}
+.cursor-ring{width:36px;height:36px;border:1.5px solid var(--accent);margin:-18px 0 0 -18px;transition:width .2s,height .2s,margin .2s,opacity .2s}
+.cursor-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.5}
+html.has-cursor .cursor-dot,html.has-cursor .cursor-ring{display:block}
+html.has-cursor body, html.has-cursor a, html.has-cursor button{cursor:none}
+html.has-cursor input, html.has-cursor textarea{cursor:text}
+
+/* ===== ظاهر شدن هنگام اسکرول ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.page-enter{animation:rise .7s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+/* ===== صفحه اصلی: سه پنل عمودی ===== */
+.panels{display:flex;gap:12px;height:min(640px,calc(100vh - 110px));min-height:460px;margin-bottom:24px}
+.panel{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:32px;border-radius:28px;background:var(--soft);color:var(--ink);text-decoration:none;
+  transition:flex .6s var(--ease),height .5s var(--ease),opacity .4s}
+.panel:nth-child(even){background:var(--soft2)}
+.panel-num{position:absolute;top:20px;inset-inline-start:28px;font-size:5rem;color:var(--accent);opacity:.85;line-height:1}
+.panel-photo{width:120px;height:120px;border-radius:50%;overflow:hidden;background:var(--accent);margin-bottom:18px;
+  display:grid;place-items:center;transition:width .6s var(--ease),height .6s var(--ease)}
+.panel-photo img{width:100%;height:100%;object-fit:cover}
+.ini{color:var(--on-accent);font-size:3rem}
+.panel-name{font-size:clamp(1.4rem,2.4vw,2.2rem);font-weight:700}
+.panel-role{color:var(--muted)}
+.panel-more{max-height:0;opacity:0;overflow:hidden;transform:translateY(12px);transition:all .5s .1s var(--ease);margin-top:0}
+@media (hover:hover) and (min-width:761px){
+  .panel:hover,.panel:focus-visible{flex:2.4}
+  .panel:hover .panel-photo,.panel:focus-visible .panel-photo{width:180px;height:180px}
+  .panel:hover .panel-more,.panel:focus-visible .panel-more{max-height:80px;opacity:1;transform:none;margin-top:16px}
+}
+/* انیمیشن باز شدن تمام‌صفحه قبل از رفتن به رزومه */
+.panels.leaving .panel{flex:.0001;opacity:0;padding-inline:0}
+.panels.leaving .panel.expanding{flex:30;opacity:1;padding:32px}
+/* تبلت و موبایل: آکاردئون عمودی */
+@media (max-width:760px){
+  .panels{flex-direction:column;height:auto;min-height:0}
+  .panel{flex:none;height:92px;padding:18px 20px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap}
+  .panel-photo{width:52px;height:52px;margin:0}
+  .ini{font-size:1.6rem}
+  .panel-num{position:static;font-size:1.6rem;order:-1}
+  .panel-role{display:none}
+  .panel.open{height:360px;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+  .panel.open .panel-photo{width:96px;height:96px;margin-bottom:12px}
+  .panel.open .panel-num{position:absolute;font-size:3.5rem}
+  .panel.open .panel-role{display:block}
+  .panel.open .panel-more{max-height:80px;opacity:1;transform:none;margin-top:14px}
+  .panels.leaving .panel{height:0;padding-block:0}
+  .panels.leaving .panel.expanding{height:70vh;padding:20px}
+}
+
+/* ===== آمار ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-block:40px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.num{font-size:clamp(2rem,4vw,2.8rem);font-weight:700;color:var(--accent)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== اسلایدر پروژه‌ها ===== */
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.sec-head h2{margin:0}.arrows{display:flex;gap:8px}
+.slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px}
+.slide-img{height:200px;border-radius:16px;background:linear-gradient(135deg,var(--soft),var(--soft2));overflow:hidden;margin-bottom:14px}
+.slide-img img{width:100%;height:100%;object-fit:cover}
+.slide-foot{display:flex;justify-content:space-between;font-size:.9rem}
+@media (max-width:1000px){.slide{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:640px){.slide{flex-basis:85%}}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
+
+/* ===== فوتر و فرم تماس ===== */
+.foot{background:#14141f;color:#fff;padding:56px 0 24px;margin-top:72px}
+[data-theme="dark"] .foot{background:#0a0a14}
+.foot-in{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.muted-on-dark{opacity:.7}
+.links{display:flex;gap:16px;flex-wrap:wrap}.links a{color:#c7d2fe}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:.9rem}
+.form input,.form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #3a3a55;background:#1d1d33;color:#fff;font:inherit}
+.hp{position:absolute;inset-inline-start:-9999px}
+.flash{margin:0;padding:10px 14px;border-radius:12px;background:#22224a}
+.flash.error{background:#4a2222}
+.copy{margin-top:32px;opacity:.6;font-size:.85rem}
+@media (max-width:800px){.foot-in{grid-template-columns:1fr}}
+
+/* ===== صفحه رزومه: Bento Grid ===== */
+.back{display:inline-block;margin:16px 0;text-decoration:none;font-weight:600}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:64px}
+.hero{grid-column:span 2;grid-row:span 2;background:var(--accent);color:var(--on-accent);border:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.hero .role{opacity:.85;margin:0 0 12px}.hero .bio{margin:0 0 20px}
+.hero .btn{border-color:currentColor}.hero .btn.primary{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+.avatar{width:150px;height:150px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.skills{grid-column:span 2}.chart{grid-column:span 2;display:grid;justify-items:center}.chart svg{width:100%;max-width:300px}
+.timeline{grid-column:span 2;grid-row:span 2}.edu{grid-column:span 1}.contactc{grid-column:span 1}.projects{grid-column:span 4}
+.skill{margin-bottom:14px}.skill-top{display:flex;justify-content:space-between}
+.bar{height:8px;background:var(--soft2);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:9px;transition:width 1.1s var(--ease)}
+.timeline ol{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--soft);padding-inline-start:20px;display:grid;gap:22px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;inset-inline-start:-27px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.pitem{display:grid;gap:6px;text-decoration:none;color:var(--ink)}
+.pimg{height:140px;border-radius:16px;background:linear-gradient(135deg,var(--soft),var(--soft2));overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}.hero,.skills,.chart,.timeline,.projects{grid-column:span 2}.hero,.timeline{grid-row:auto}}
+@media (max-width:640px){.bento{grid-template-columns:1fr}.bento>*{grid-column:span 1!important}.avatar{width:110px;height:110px}}
+
+/* ===== چاپ / ذخیره PDF ===== */
+@media print{
+  .top,#loader,.cursor-dot,.cursor-ring,.no-print,.back{display:none!important}
+  body{background:#fff;color:#000}.reveal{opacity:1!important;transform:none!important}
+  .bento{grid-template-columns:1fr 1fr}.card{break-inside:avoid;box-shadow:none!important}
+  .bar i{width:var(--w)!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

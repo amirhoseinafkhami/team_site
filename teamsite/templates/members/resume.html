@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}{% loc m "name" %} · {% loc SITE "team_name" %}{% endblock %}
+{% block content %}
+{% loc m "name" as nm %}
+<main class="resume container page-enter">
+  <a class="back" href="{% url 'home' %}#team"><i class="arr">→</i> {% t "back" %}</a>
+
+  <div class="bento">
+    <!-- پروفایل -->
+    <section class="card hero">
+      <div class="avatar">
+        {% if m.photo %}<img src="{{ m.photo.url }}" alt="{{ nm }}">{% else %}<span class="ini h">{{ nm|slice:":1" }}</span>{% endif %}
+      </div>
+      <div>
+        <h1 class="h">{{ nm }}</h1>
+        <p class="role">{% loc m "role" %}</p>
+        <p class="bio">{% loc m "bio" as bio %}{{ bio|linebreaksbr }}</p>
+        <div class="actions no-print">
+          {% if m.resume_pdf %}<a class="btn primary" href="{{ m.resume_pdf.url }}" download>{% t "download_pdf" %}</a>
+          {% else %}<button class="btn primary" type="button" data-print>{% t "print" %}</button>{% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- مهارت‌ها (نوار تعاملی) -->
+    <section class="card skills reveal">
+      <h2 class="h">{% t "skills" %}</h2>
+      {% for s in skills %}
+        {% loc s "name" as sn %}
+        <div class="skill" data-level="{{ s.level }}" data-name="{{ sn }}">
+          <div class="skill-top"><span>{{ sn }}</span><span class="muted">{{ s.level }}%</span></div>
+          <div class="bar"><i></i></div>
+        </div>
+      {% empty %}<p class="muted">{% t "no_items" %}</p>{% endfor %}
+    </section>
+
+    <!-- نمودار رادار (از روی مهارت‌ها ساخته می‌شود) -->
+    <section class="card chart reveal">
+      <h2 class="h">{% t "assessment" %}</h2>
+      <svg viewBox="-20 -5 240 210" role="img" aria-label="{% t 'assessment' %}"><g data-radar></g></svg>
+    </section>
+
+    <!-- تایم‌لاین -->
+    <section class="card timeline reveal">
+      <h2 class="h">{% t "experience" %}</h2>
+      <ol>
+        {% for e in experiences %}
+          <li>
+            <b>{% loc e "title" %}</b>{% loc e "place" as pl %}{% if pl %} · {{ pl }}{% endif %}
+            <div class="muted small-text">{{ e.start }}{% if e.start %} — {% endif %}{% if e.end %}{{ e.end }}{% else %}{% t "present" %}{% endif %}</div>
+            {% loc e "desc" as d %}{% if d %}<p>{{ d|linebreaksbr }}</p>{% endif %}
+          </li>
+        {% empty %}<li class="muted">{% t "no_items" %}</li>{% endfor %}
+      </ol>
+    </section>
+
+    <!-- تحصیلات -->
+    <section class="card edu soft reveal">
+      <h2 class="h">{% t "education" %}</h2>
+      {% for ed in educations %}
+        <p><b>{% loc ed "degree" %}</b><br><span class="muted">{% loc ed "school" %} {{ ed.year }}</span></p>
+      {% empty %}<p class="muted">{% t "no_items" %}</p>{% endfor %}
+    </section>
+
+    <!-- نمونه‌کارها -->
+    <section class="card projects reveal">
+      <h2 class="h">{% t "projects" %}</h2>
+      <div class="pgrid">
+        {% for p in projects %}
+          <a class="pitem" {% if p.url %}href="{{ p.url }}" target="_blank" rel="noopener"{% endif %}>
+            <span class="pimg">{% if p.image %}<img src="{{ p.image.url }}" alt="" loading="lazy">{% endif %}</span>
+            <b>{% loc p "title" %}</b>
+            <span class="muted small-text">{% loc p "desc" %}</span>
+          </a>
+        {% empty %}<p class="muted">{% t "no_items" %}</p>{% endfor %}
+      </div>
+    </section>
+
+    <!-- تماس -->
+    <section class="card contactc reveal no-print">
+      <h2 class="h">{% t "contact" %}</h2>
+      <p class="links">
+        {% if m.email %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}
+        {% if m.github %}<a href="{{ m.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        {% if m.linkedin %}<a href="{{ m.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        {% if m.telegram %}<a href="{{ m.telegram }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+      </p>
+    </section>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/radar.js' %}"></script>{% endblock %}

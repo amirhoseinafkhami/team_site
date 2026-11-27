@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block content %}
+<main>
+  <!-- ۱) سه پنل اعضا -->
+  <section id="team" class="panels container">
+    {% for m in members %}
+      {% loc m "name" as nm %}
+      <a class="panel" href="{% url 'resume' m.slug %}">
+        <span class="panel-num h" aria-hidden="true">۰{{ forloop.counter }}</span>
+        <span class="panel-photo">
+          {% if m.photo %}<img src="{{ m.photo.url }}" alt="">{% else %}<span class="ini h">{{ nm|slice:":1" }}</span>{% endif %}
+        </span>
+        <span class="panel-name h">{{ nm }}</span>
+        <span class="panel-role">{% loc m "role" %}</span>
+        <span class="panel-more"><span class="btn primary">{% t "view_resume" %} <i class="arr">←</i></span></span>
+      </a>
+    {% empty %}
+      <p class="muted">{% t "no_items" %}</p>
+    {% endfor %}
+  </section>
+
+  <!-- ۲) آمار و دستاوردها -->
+  {% if stats %}
+  <section class="stats container reveal">
+    {% for s in stats %}
+      <div class="stat">
+        <div class="num h"><span data-count="{{ s.value }}">0</span>{{ s.suffix }}</div>
+        <div class="muted">{% loc s "label" %}</div>
+      </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <!-- ۳) پروژه‌های منتخب (اسلایدر) -->
+  {% if projects %}
+  <section class="container reveal sec">
+    <div class="sec-head">
+      <h2 class="h">{% t "featured_projects" %}</h2>
+      <div class="arrows">
+        <button class="btn small" data-slide="-1" aria-label="{% t 'prev' %}"><i class="arr">→</i></button>
+        <button class="btn small" data-slide="1" aria-label="{% t 'next' %}"><i class="arr">←</i></button>
+      </div>
+    </div>
+    <div class="slider" id="slider">
+      {% for p in projects %}
+        <article class="slide">
+          <div class="slide-img">{% if p.image %}<img src="{{ p.image.url }}" alt="" loading="lazy">{% endif %}</div>
+          <h3 class="h">{% loc p "title" %}</h3>
+          <p class="muted">{% loc p "desc" %}</p>
+          <div class="slide-foot"><span class="muted">{% loc p.member "name" %}</span>
+            {% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener">{% t "visit" %} ↗</a>{% endif %}</div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ۴) خدمات -->
+  {% if services %}
+  <section class="container reveal sec">
+    <h2 class="h">{% t "services" %}</h2>
+    <div class="grid3">
+      {% for s in services %}
+        <div class="card"><h3 class="h">{% loc s "title" %}</h3><p class="muted">{% loc s "desc" %}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ۵) تماس + فوتر -->
+  <footer id="contact" class="foot">
+    <div class="container foot-in">
+      <div>
+        <h2 class="h">{% t "contact_title" %}</h2>
+        <p class="muted-on-dark">{% loc SITE "tagline" %}</p>
+        <p class="links">
+          {% if SITE.email %}<a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>{% endif %}
+          {% if SITE.telegram %}<a href="{{ SITE.telegram }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+          {% if SITE.instagram %}<a href="{{ SITE.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+          {% if SITE.github %}<a href="{{ SITE.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        </p>
+      </div>
+      <form method="post" action="{% url 'contact' %}" class="form">
+        {% csrf_token %}
+        {% for msg in messages %}<p class="flash {{ msg.tags }}" role="status">{{ msg }}</p>{% endfor %}
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>{% t "name" %}<input name="name" required maxlength="80"></label>
+        <label>{% t "email" %}<input name="email" type="email" required></label>
+        <label>{% t "message" %}<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+        <button class="btn primary" type="submit">{% t "send" %}</button>
+      </form>
+    </div>
+    <p class="container copy">© {% now "Y" %} {% loc SITE "team_name" %} · {% t "rights" %}</p>
+  </footer>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/home.js' %}"></script>{% endblock %}
